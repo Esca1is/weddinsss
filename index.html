@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erkeaiym & Askarbek</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:'Cormorant Garamond', serif;
+    background:#f9f6f2;
+    color:#3e3a36;
+    text-align:center;
+}
+
+/* SECTIONS */
+.section{
+    padding:60px 20px;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s ease, transform 1s ease;
+}
+
+.section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* HERO */
+.hero{
+    position:relative;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+}
+
+.hero img{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(65%);
+    animation: fadeIn 2s ease forwards;
+}
+
+/* Текст на первом фото */
+.hero-content{
+    position:absolute;
+    bottom:90px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    text-align:center;
+    z-index:2;
+    width:90%; /* почти до краев */
+    white-space: nowrap; /* одна строка */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size:42px; /* основной размер */
+    font-weight:600;
+    text-shadow:0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* Дата на первом фото */
+.photo-date {
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    color:white;
+    font-size:38px;
+    font-weight:700;
+    text-shadow:0 2px 8px rgba(0,0,0,0.6);
+    z-index:3;
+}
+
+/* BUTTON */
+.button{
+    margin-top:30px;
+    padding:12px 30px;
+    border-radius:40px;
+    border:1px solid #b58a5a;
+    background:transparent;
+    color:#b58a5a;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.button:hover{
+    background:#b58a5a;
+    color:white;
+}
+
+/* TEXT */
+.invite-text{
+    font-size:20px;
+    line-height:1.8;
+    max-width:700px;
+    margin:auto;
+}
+
+/* CALENDAR */
+.calendar-box{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    display:inline-block;
+    opacity:0;
+    transform:scale(0.8);
+    transition:1s ease;
+}
+
+.calendar-box.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.calendar-header{
+    font-size:34px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.calendar-title{
+    font-size:26px;
+    margin-bottom:25px;
+}
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+    font-size:18px;
+}
+
+.calendar div{
+    padding:8px 0;
+}
+.heart-day {
+    position: relative;
+    font-weight:700;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:36px;
+    height:36px;
+    margin:auto;
+    color: white;
+}
+
+.heart-day::before {
+    content:"❤";
+    position:absolute;
+    font-size:36px;
+    color:red;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* START TIME */
+.start-time {
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+/* LOCATION */
+.location{
+    font-size:20px;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+/* PHOTO */
+.photo-wrapper{
+    position:relative;
+    max-width:700px;
+    margin:auto;
+}
+
+.photo-wrapper img{
+    width:100%;
+    border-radius:25px;
+    animation: fadeIn 2s ease forwards;
+}
+
+.countdown{
+    position:absolute;
+    bottom:60px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,0.65);
+    color:white;
+    padding:18px 30px;
+    border-radius:30px;
+    text-align:center;
+}
+
+.countdown-title{
+    font-size:16px;
+    margin-bottom:6px;
+    letter-spacing:1px;
+}
+
+.countdown-timer{
+    font-size:26px;
+    font-weight:600;
+}
+
+/* INFO BOX */
+.info-box{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:40px 25px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    line-height:1.8;
+    font-size:18px;
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s ease;
+}
+
+.info-box.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FINAL TEXT */
+.final-text{
+    font-size:22px;
+    margin-top:40px;
+    font-style:italic;
+    opacity:0;
+    transform:translateY(20px);
+    transition:1s ease;
+}
+
+.final-text.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* MOBILE */
+@media(max-width:600px){
+    .hero-content{
+        width:95%;
+        font-size:28px; /* уменьшение для мобильной версии */
+    }
+    .countdown-timer{font-size:20px;}
+    .start-time{font-size:22px;}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+    0%{opacity:0; transform:translateY(20px);}
+    100%{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeIn{
+    0%{opacity:0;}
+    100%{opacity:1;}
+}
+
+@keyframes pulse{
+    0%{transform:scale(1) translate(-50%,-50%) rotate(-45deg);}
+    50%{transform:scale(1.2) translate(-50%,-50%) rotate(-45deg);}
+    100%{transform:scale(1) translate(-50%,-50%) rotate(-45deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <img src="photo1.jpg" alt="">
+    <div class="hero-content">
+        <h1>KYZ UZATUU & WEDDING DAY ERKEAIYM & ASKARBEK</h1>
+    </div>
+    <div class="photo-date">28.03.2026</div>
+</div>
+
+<!-- MUSIC BUTTON -->
+<div class="section">
+    <button class="button" onclick="toggleMusic()">Включить музыку</button>
+</div>
+
+<!-- INVITE TEXT -->
+<div class="section">
+    <div class="invite-text">
+        Когда две судьбы становятся одной, рождается новая история любви.<br>
+        <strong>Аскарбек и Эркеайым</strong><br>
+        с радостью приглашают вас стать частью особенного дня,<br>
+        когда наши сердца соединятся навсегда.
+    </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="section calendar-box" id="calendar">
+    <div class="calendar-header">Дата свадьбы</div>
+    <div class="calendar-title">Март 2026</div>
+    <div class="calendar">
+        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div>1</div>
+        <div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div>
+        <div>9</div><div>10</div><div>11</div><div>12</div><div>13</div><div>14</div><div>15</div>
+        <div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div><div>22</div>
+        <div>23</div><div>24</div><div>25</div><div>26</div><div>27</div>
+        <div class="heart-day">28</div>
+        <div>29</div><div>30</div><div>31</div>
+    </div>
+</div>
+
+<!-- START TIME -->
+<div class="section">
+    <div class="start-time">Начало мероприятия в 17:00</div>
+</div>
+
+<!-- PHOTO 2 + LOCATION -->
+<div class="section photo-wrapper">
+    <img src="photo2.jpg" alt="">
+    <div class="location">Место проведения торжества: Ресторан “ARIA GRAND” г.Бишкек, ул. Юнусалиева 33</div>
+    <button class="button" onclick="window.open('https://2gis.kg/bishkek/firm/70000001105186015')">2GIS</button>
+</div>
+
+<!-- PHOTO 3 + COUNTDOWN -->
+<div class="section photo-wrapper">
+    <img src="photo3.jpg" alt="">
+    <div class="countdown" style="bottom:60px;">
+        <div class="countdown-title">До свадьбы осталось</div>
+        <div class="countdown-timer" id="countdown"></div>
+    </div>
+</div>
+
+<!-- RESPONSE TEXT -->
+<div class="section info-box">
+    Просьба написать нам ответ и количество гостей на WhatsApp
+</div>
+
+<!-- PHOTO 4 -->
+<div class="section photo-wrapper">
+    <img src="photo4.jpg" style="width:100%;max-width:700px;border-radius:25px;">
+</div>
+
+<!-- FINAL TEXT -->
+<div class="section final-text">
+    Ваше присутствие станет для нас самым ценным подарком
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+const sections=document.querySelectorAll('.section');
+window.addEventListener('scroll',()=>{
+    sections.forEach(sec=>{
+        if(sec.getBoundingClientRect().top<window.innerHeight-100){
+            sec.classList.add('show');
+        }
+    });
+});
+
+function toggleMusic(){
+    const music=document.getElementById('music');
+    music.paused?music.play():music.pause();
+}
+
+const weddingDate=new Date("March 28, 2026 17:00:00").getTime();
+
+setInterval(()=>{
+    const now=new Date().getTime();
+    const diff=weddingDate-now;
+
+    const d=Math.floor(diff/(1000*60*60*24));
+    const h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const m=Math.floor((diff%(1000*60*60))/(1000*60));
+    const s=Math.floor((diff%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML=
+    `${d} д ${h} ч ${m} мин ${s} сек`;
+},1000);
+</script>
+
+</body>
+</html>
